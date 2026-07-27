@@ -105,9 +105,16 @@ All flags can be combined, e.g. `scss-tw convert ./src --tailwind-version 4 --ll
 
 ## Known limitations
 
-- `@use`/`@forward` Sass module resolution is not supported — cross-file mixins/
-  variables/functions imported via `@use` are flagged, not resolved.
-- `#{...}` interpolation is not supported.
+- `@use` is resolved for relative and same-directory partials (following Sass's
+  `_name.scss` convention), exposing the target module's mixins and variables under
+  its namespace — but `@forward`, `@use ... with (...)` configuration overrides, and
+  wildcard `as *` imports are not, and are flagged rather than resolved. A missing
+  target file or a circular `@use` chain is also flagged, not guessed at.
+- `#{...}` interpolation is resolved only when it's the *entire* value (e.g.
+  `--prop: #{$var};`). Interpolation used to build a property name or concatenated
+  string (e.g. `--#{$name}-color: ...`) is not supported.
+- Sass built-in module functions (e.g. `color.adjust()`, `math.div()`) are not
+  evaluated — a declaration or mixin body that calls one is flagged, not computed.
 - CSS Modules / Vue `scoped` styles: markup scanning is global-class-name based, not
   scope-aware.
 - Dynamic markup classes (`clsx()`, template literals, ternaries, `:class` bindings,
