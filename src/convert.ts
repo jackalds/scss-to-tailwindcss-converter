@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { discoverScssFiles, discoverFiles } from "./discoverFiles.js";
 import { buildIR, type IR } from "./stageA/ir.js";
 import { parseScss } from "./stageA/scssParser.js";
+import { resolveModuleUses } from "./stageA/moduleResolver.js";
 import { mapRulesToTailwind, type MappedRule } from "./stageA/tailwindMapper.js";
 import { writeTailwindCss } from "./stageA/cssWriter.js";
 import { buildThemeExtend } from "./stageA/themeModel.js";
@@ -53,7 +54,9 @@ export async function runConvert(rootDir: string, options: ConvertOptions = {}):
   const parsedFiles: { file: string; source: string; ir: IR }[] = [];
   for (const file of files) {
     const source = await readFile(file, "utf-8");
-    const ir = buildIR(source, file);
+    const root = parseScss(source, file);
+    const moduleResolution = await resolveModuleUses(root, file);
+    const ir = buildIR(source, file, moduleResolution);
     parsedFiles.push({ file, source, ir });
 
     Object.assign(allVariables, ir.variables);

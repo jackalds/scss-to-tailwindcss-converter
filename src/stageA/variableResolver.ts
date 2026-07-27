@@ -11,9 +11,20 @@ export interface ResolvedVariables {
   maps: ScssMap[];
 }
 
-function substituteVarRefs(value: string, variables: Record<string, string>): string {
-  return value.replace(/\$([a-zA-Z_-][a-zA-Z0-9_-]*)/g, (full, name) =>
-    name in variables ? variables[name] : full,
+function substituteVarRefs(
+  value: string,
+  variables: Record<string, string>,
+  moduleVariables?: Map<string, Record<string, string>>,
+): string {
+  return value.replace(
+    /(?:([a-zA-Z_][a-zA-Z0-9_-]*)\.)?\$([a-zA-Z_-][a-zA-Z0-9_-]*)/g,
+    (full: string, ns: string | undefined, name: string) => {
+      if (ns) {
+        const nsVars = moduleVariables?.get(ns);
+        return nsVars && name in nsVars ? nsVars[name] : full;
+      }
+      return name in variables ? variables[name] : full;
+    },
   );
 }
 
@@ -39,7 +50,10 @@ function parseMapLiteral(raw: string): Record<string, string> {
   return entries;
 }
 
-export function resolveVariables(root: Root): ResolvedVariables {
+export function resolveVariables(
+  root: Root,
+  moduleVariables?: Map<string, Record<string, string>>,
+): ResolvedVariables {
   const rawVars: Record<string, string> = {};
 
   root.walkDecls((decl) => {
@@ -52,7 +66,7 @@ export function resolveVariables(root: Root): ResolvedVariables {
   for (const name of Object.keys(rawVars)) {
     let value = rawVars[name];
     for (let i = 0; i < 10 && /\$[a-zA-Z_-]/.test(value); i++) {
-      const next = substituteVarRefs(value, { ...rawVars, ...variables });
+      const next = substituteVarRefs(value, { ...rawVars, ...variables }, moduleVariables);
       if (next === value) break;
       value = next;
     }

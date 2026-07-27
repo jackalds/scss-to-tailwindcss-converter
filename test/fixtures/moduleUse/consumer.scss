@@ -1,0 +1,6 @@
+@use "./mixins" as m;
+
+.btn {
+  @include m.flex-center();
+  color: m.$accent;
+}

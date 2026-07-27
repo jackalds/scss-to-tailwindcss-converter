@@ -46,6 +46,7 @@ function walk(
   mediaCtx: string | undefined,
   variables: Record<string, string>,
   mixins: Map<string, MixinDef>,
+  moduleVariables: Map<string, Record<string, string>> | undefined,
   out: IRRule[],
 ): void {
   for (const child of node.nodes ?? []) {
@@ -59,13 +60,13 @@ function walk(
       for (const member of child.nodes ?? []) {
         if (member.type === "decl") {
           if (member.prop.startsWith("$")) continue;
-          const { value, unresolvedReason } = substituteValue(member.value, variables);
+          const { value, unresolvedReason } = substituteValue(member.value, variables, moduleVariables);
           declarations.push({ prop: member.prop, value });
           if (unresolvedReason) {
             unresolved.push({ reason: unresolvedReason, raw: `${member.prop}: ${member.value}` });
           }
         } else if (member.type === "atrule" && member.name === "include") {
-          const result = expandInclude(member.params, mixins, variables);
+          const result = expandInclude(member.params, mixins, variables, moduleVariables);
           declarations.push(...result.declarations);
           unresolved.push(...result.unresolved);
         } else if (member.type === "atrule" && member.name === "extend") {
@@ -87,17 +88,23 @@ function walk(
         }
       }
 
-      walk(child, selectors, mediaCtx, variables, mixins, out);
+      walk(child, selectors, mediaCtx, variables, mixins, moduleVariables, out);
     } else if (child.type === "atrule" && child.name === "media") {
       const combinedMedia = mediaCtx ? `${mediaCtx} and ${child.params}` : child.params;
-      walk(child, parentSelectors, combinedMedia, variables, mixins, out);
+      walk(child, parentSelectors, combinedMedia, variables, mixins, moduleVariables, out);
     }
   }
 }
 
-export function flattenNesting(root: Root, variables: Record<string, string>): IRRule[] {
-  const mixins = collectMixinDefinitions(root);
+export function flattenNesting(
+  root: Root,
+  variables: Record<string, string>,
+  externalMixins?: Map<string, MixinDef>,
+  moduleVariables?: Map<string, Record<string, string>>,
+): IRRule[] {
+  const localMixins = collectMixinDefinitions(root);
+  const mixins = externalMixins ? new Map([...externalMixins, ...localMixins]) : localMixins;
   const out: IRRule[] = [];
-  walk(root, null, undefined, variables, mixins, out);
+  walk(root, null, undefined, variables, mixins, moduleVariables, out);
   return out;
 }

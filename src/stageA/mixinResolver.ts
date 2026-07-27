@@ -85,6 +85,7 @@ export function expandInclude(
   includeParams: string,
   mixins: Map<string, MixinDef>,
   callerVariables: Record<string, string>,
+  moduleVariables?: Map<string, Record<string, string>>,
   depth = 0,
 ): ExpandResult {
   const raw = `@include ${includeParams}`;
@@ -124,7 +125,7 @@ export function expandInclude(
       missing.push(param.name);
       return;
     }
-    localVariables[param.name] = substituteValue(rawValue, callerVariables).value;
+    localVariables[param.name] = substituteValue(rawValue, callerVariables, moduleVariables).value;
   });
 
   if (missing.length > 0) {
@@ -141,11 +142,11 @@ export function expandInclude(
 
   for (const node of mixin.body) {
     if (node.type === "decl") {
-      const { value, unresolvedReason } = substituteValue(node.value, localVariables);
+      const { value, unresolvedReason } = substituteValue(node.value, localVariables, moduleVariables);
       declarations.push({ prop: node.prop, value });
       if (unresolvedReason) unresolved.push({ reason: unresolvedReason, raw: `${node.prop}: ${node.value}` });
     } else if (node.type === "atrule" && node.name === "include") {
-      const nested = expandInclude(node.params, mixins, localVariables, depth + 1);
+      const nested = expandInclude(node.params, mixins, localVariables, moduleVariables, depth + 1);
       declarations.push(...nested.declarations);
       unresolved.push(...nested.unresolved);
     }

@@ -1,0 +1,7 @@
+$accent: #123456;
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

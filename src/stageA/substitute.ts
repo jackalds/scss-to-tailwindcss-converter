@@ -74,6 +74,7 @@ function findUnknownFunctionCall(value: string): string | undefined {
 export function substituteValue(
   value: string,
   variables: Record<string, string>,
+  moduleVariables?: Map<string, Record<string, string>>,
 ): { value: string; unresolvedReason?: string } {
   if (value.includes("map-get(")) {
     return { value, unresolvedReason: "map-get() calls are not supported by the deterministic pipeline" };
@@ -92,13 +93,22 @@ export function substituteValue(
   }
 
   let unresolvedVar: string | undefined;
-  const substituted = value.replace(/\$([a-zA-Z_-][a-zA-Z0-9_-]*)/g, (full, name) => {
-    if (name in variables) return variables[name];
-    unresolvedVar = name;
-    return full;
-  });
+  const substituted = value.replace(
+    /(?:([a-zA-Z_][a-zA-Z0-9_-]*)\.)?\$([a-zA-Z_-][a-zA-Z0-9_-]*)/g,
+    (full: string, ns: string | undefined, name: string) => {
+      if (ns) {
+        const nsVars = moduleVariables?.get(ns);
+        if (nsVars && name in nsVars) return nsVars[name];
+        unresolvedVar = `${ns}.$${name}`;
+        return full;
+      }
+      if (name in variables) return variables[name];
+      unresolvedVar = `$${name}`;
+      return full;
+    },
+  );
 
   return unresolvedVar
-    ? { value: substituted, unresolvedReason: `unresolved variable reference: $${unresolvedVar}` }
+    ? { value: substituted, unresolvedReason: `unresolved variable reference: ${unresolvedVar}` }
     : { value: substituted };
 }
