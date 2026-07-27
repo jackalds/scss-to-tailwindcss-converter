@@ -4,6 +4,7 @@ import { resolveVariables, type ScssMap } from "./variableResolver.js";
 import { flattenNesting, type IRRule } from "./nestingFlattener.js";
 import { resolveExtends } from "./extendResolver.js";
 import type { UnresolvedNote } from "./substitute.js";
+import type { ModuleResolution } from "./moduleResolver.js";
 
 export interface IR {
   variables: Record<string, string>;
@@ -30,11 +31,11 @@ function detectFileLevelIssues(root: Root): UnresolvedNote[] {
   return notes;
 }
 
-export function buildIR(source: string, filePath?: string): IR {
+export function buildIR(source: string, filePath?: string, moduleResolution?: ModuleResolution): IR {
   const root = parseScss(source, filePath);
-  const { variables, maps } = resolveVariables(root);
-  const rawRules = flattenNesting(root, variables);
+  const { variables, maps } = resolveVariables(root, moduleResolution?.variables);
+  const rawRules = flattenNesting(root, variables, moduleResolution?.mixins, moduleResolution?.variables);
   const rules = resolveExtends(rawRules);
-  const fileUnresolved = detectFileLevelIssues(root);
+  const fileUnresolved = moduleResolution ? moduleResolution.unresolved : detectFileLevelIssues(root);
   return { variables, maps, rules, fileUnresolved };
 }
