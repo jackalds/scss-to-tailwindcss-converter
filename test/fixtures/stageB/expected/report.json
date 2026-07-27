@@ -1,0 +1,17 @@
+{
+  "filesProcessed": 1,
+  "unresolved": [
+    {
+      "file": "(markup)",
+      "selector": ".widget",
+      "reason": "class appears in a dynamic/templated class attribute",
+      "raw": "class=\"widget\""
+    },
+    {
+      "file": "(markup)",
+      "selector": ".unused",
+      "reason": "class not found in any scanned markup file",
+      "raw": "class=\"unused\""
+    }
+  ]
+}

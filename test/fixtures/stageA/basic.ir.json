@@ -1,0 +1,33 @@
+{
+  "variables": {
+    "primary": "#3490dc",
+    "secondary": "#6c757d",
+    "spacing-unit": "8px"
+  },
+  "maps": [
+    {
+      "name": "colors",
+      "entries": {
+        "primary": "#3490dc",
+        "secondary": "#6c757d"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "selector": ".card",
+      "declarations": [
+        { "prop": "color", "value": "#3490dc" },
+        { "prop": "padding", "value": "8px" }
+      ]
+    },
+    {
+      "selector": ".card .title",
+      "declarations": [
+        { "prop": "color", "value": "#6c757d" },
+        { "prop": "font-weight", "value": "bold" }
+      ]
+    }
+  ],
+  "fileUnresolved": []
+}

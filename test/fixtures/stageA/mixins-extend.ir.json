@@ -1,0 +1,19 @@
+[
+  {
+    "selector": ".btn-primary",
+    "declarations": [
+      { "prop": "border-radius", "value": "4px" },
+      { "prop": "border", "value": "1px solid #000000" },
+      { "prop": "background-color", "value": "#ef4444" },
+      { "prop": "color", "value": "white" }
+    ]
+  },
+  {
+    "selector": ".btn-broken",
+    "declarations": [],
+    "unresolved": [
+      { "reason": "unknown mixin: unknown-mixin", "raw": "@include unknown-mixin()" },
+      { "reason": "@extend target not found: .does-not-exist", "raw": "@extend .does-not-exist" }
+    ]
+  }
+]

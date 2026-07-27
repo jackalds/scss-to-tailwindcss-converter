@@ -1,0 +1,44 @@
+{
+  "name": "scss-to-tailwindcss-converter",
+  "version": "0.1.0",
+  "description": "Agentic SCSS to Tailwind CSS migration CLI",
+  "type": "module",
+  "bin": {
+    "scss-tw": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.115.0",
+    "@babel/parser": "^8.0.4",
+    "@babel/traverse": "^8.0.4",
+    "@babel/types": "^8.0.4",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@vue/compiler-dom": "^3.5.40",
+    "@vue/compiler-sfc": "^3.5.40",
+    "commander": "^12.1.0",
+    "css-to-tailwindcss": "^1.0.5",
+    "culori": "^4.0.2",
+    "parse5": "^8.0.1",
+    "postcss": "^8.5.23",
+    "postcss-scss": "^4.0.9",
+    "svelte": "^5.56.8",
+    "tailwindcss": "^3.4.19",
+    "tailwindcss-v4": "npm:tailwindcss@^4.3.3",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/culori": "^4.0.1",
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

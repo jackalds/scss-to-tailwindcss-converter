@@ -1,0 +1,18 @@
+$primary: #3490dc;
+$secondary: #6c757d;
+$spacing-unit: 8px;
+
+$colors: (
+  primary: $primary,
+  secondary: $secondary
+);
+
+.card {
+  color: $primary;
+  padding: $spacing-unit;
+
+  .title {
+    color: $secondary;
+    font-weight: bold;
+  }
+}

@@ -1,0 +1,21 @@
+$primary: #ef4444;
+
+@mixin button-variant($bg, $color: white) {
+  background-color: $bg;
+  color: $color;
+}
+
+%rounded-box {
+  border-radius: 4px;
+  border: 1px solid #000000;
+}
+
+.btn-primary {
+  @include button-variant($primary);
+  @extend %rounded-box;
+}
+
+.btn-broken {
+  @include unknown-mixin();
+  @extend .does-not-exist;
+}

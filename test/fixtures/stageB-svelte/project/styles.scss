@@ -1,0 +1,18 @@
+$primary: #ef4444;
+
+.btn {
+  color: $primary;
+  padding: 8px;
+}
+
+.widget {
+  font-weight: bold;
+}
+
+.active {
+  border: 1px solid #000000;
+}
+
+.unused {
+  text-decoration: underline;
+}

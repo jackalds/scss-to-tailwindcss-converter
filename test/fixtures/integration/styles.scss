@@ -1,0 +1,41 @@
+$primary: #ef4444;
+$primary-dark: #b91c1c;
+$spacing-unit: 8px;
+
+$colors: (
+  primary: $primary,
+  danger: $primary-dark
+);
+
+@mixin button-variant($bg, $color: white) {
+  background-color: $bg;
+  color: $color;
+}
+
+%rounded-box {
+  border-radius: 4px;
+}
+
+.btn {
+  @include button-variant($primary);
+  @extend %rounded-box;
+  padding: $spacing-unit;
+
+  &:hover {
+    color: $primary-dark;
+  }
+}
+
+@media (min-width: 768px) {
+  .btn {
+    padding: 12px;
+  }
+}
+
+.card {
+  color: $primary;
+
+  .title {
+    font-weight: bold;
+  }
+}

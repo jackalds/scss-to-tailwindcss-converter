@@ -1,0 +1,7 @@
+.widget {
+  @apply font-[bold];
+}
+
+.unused {
+  @apply border border-solid border-black;
+}

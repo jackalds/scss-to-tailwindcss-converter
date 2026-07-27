@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.scss-tw-cache/
+.tailwind-v4-scratch/

@@ -1,0 +1,11 @@
+.btn {
+  @apply rounded bg-primary text-[white] p-2 hover:text-danger md:p-3;
+}
+
+.card {
+  @apply text-primary;
+}
+
+.card .title {
+  @apply font-bold;
+}

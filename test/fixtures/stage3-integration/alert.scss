@@ -1,0 +1,11 @@
+$danger: #b91c1c;
+
+@mixin alert-variant($bg) {
+  @if $bg {
+    background-color: $bg;
+  }
+}
+
+.alert {
+  @include alert-variant($danger);
+}
