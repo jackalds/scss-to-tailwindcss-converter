@@ -7,6 +7,7 @@ import { PROPERTY_MAPPINGS } from "./propertyPrefixes.js";
 import { normalizeColor } from "./colorMatch.js";
 import { normalizeLength } from "./lengthMatch.js";
 import { normalizeFontWeight } from "./fontWeightMatch.js";
+import { normalizeFontFamily } from "./fontFamilyMatch.js";
 
 export interface ThemeIndex {
   lookup(cssProperty: string, rawValue: string): string | undefined;
@@ -52,6 +53,8 @@ function normalizeByGroup(group: string, value: string): string | undefined {
       return normalizeLength(value);
     case "fontWeight":
       return normalizeFontWeight(value);
+    case "fontFamily":
+      return normalizeFontFamily(value);
     default:
       return undefined;
   }

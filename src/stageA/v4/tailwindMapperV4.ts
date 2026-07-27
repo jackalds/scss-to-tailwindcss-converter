@@ -70,6 +70,12 @@ function classifyDeclaration(prop: string, value: string, index: ThemeIndex): st
     return [index.lookup("background-color", value) ?? arbitraryValueClass("background-color", value)];
   }
 
+  // A CSS custom property (--foo) has no fixed theme mapping by definition - Tailwind's
+  // arbitrary-property syntax ([--foo:value]) is the documented, intended way to set one.
+  if (prop.startsWith("--")) {
+    return [arbitraryValueClass(prop, value)];
+  }
+
   if (!(prop in PROPERTY_MAPPINGS)) return undefined;
 
   return [index.lookup(prop, value) ?? arbitraryValueClass(prop, value)];

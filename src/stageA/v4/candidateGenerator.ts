@@ -5,6 +5,7 @@ import {
   DEFAULT_SPACING_TOKENS,
   DEFAULT_FONT_WEIGHT_TOKENS,
   DEFAULT_RADIUS_TOKENS,
+  DEFAULT_FONT_FAMILY_TOKENS,
   type TokenGroup,
 } from "./propertyPrefixes.js";
 
@@ -25,6 +26,8 @@ function tokensForGroup(group: TokenGroup, customColorNames: string[]): string[]
       return DEFAULT_FONT_WEIGHT_TOKENS;
     case "radius":
       return DEFAULT_RADIUS_TOKENS;
+    case "fontFamily":
+      return DEFAULT_FONT_FAMILY_TOKENS;
   }
 }
 

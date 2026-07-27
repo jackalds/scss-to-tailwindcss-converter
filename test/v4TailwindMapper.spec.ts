@@ -200,6 +200,41 @@ describe("mapRulesToTailwindV4", () => {
     ]);
   });
 
+  it("falls back to an arbitrary font-family class for a custom font stack not in the default theme", async () => {
+    const ir = buildIR(`
+      code {
+        font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+      }
+    `);
+
+    const index = await buildThemeIndex();
+    const { mapped, unmapped } = await mapRulesToTailwindV4(ir.rules, index);
+
+    expect(unmapped).toEqual([]);
+    expect(mapped).toEqual([
+      {
+        selector: "code",
+        tailwindClasses: ["font-[source-code-pro,_Menlo,_Monaco,_Consolas,_'Courier_New',_monospace]"],
+      },
+    ]);
+  });
+
+  it("maps a resolved CSS custom property declaration to Tailwind's arbitrary-property syntax", async () => {
+    const ir = buildIR(`
+      $background-color: #123456;
+
+      :root {
+        --background-color: #{$background-color};
+      }
+    `);
+
+    const index = await buildThemeIndex();
+    const { mapped, unmapped } = await mapRulesToTailwindV4(ir.rules, index);
+
+    expect(unmapped).toEqual([]);
+    expect(mapped).toEqual([{ selector: ":root", tailwindClasses: ["[--background-color:#123456]"] }]);
+  });
+
   it("does not guess at a multi-part background shorthand", async () => {
     const ir = buildIR(`
       .card {

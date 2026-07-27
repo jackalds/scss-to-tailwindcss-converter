@@ -71,11 +71,27 @@ function findUnknownFunctionCall(value: string): string | undefined {
   return undefined;
 }
 
+/** If the entire value is a single `#{...}` interpolation block (e.g. `--prop: #{$var};`),
+ * unwrapping it is equivalent to not having used interpolation at all - the inner
+ * expression goes through the normal resolution path. Partial/multi-block interpolation
+ * (e.g. building a property name or concatenating into a string) is not safe to guess at. */
+function unwrapFullInterpolation(value: string): string | undefined {
+  const trimmed = value.trim();
+  if (!trimmed.startsWith("#{") || !trimmed.endsWith("}")) return undefined;
+  if ((trimmed.match(/#\{/g) ?? []).length !== 1) return undefined;
+  return trimmed.slice(2, -1).trim();
+}
+
 export function substituteValue(
   value: string,
   variables: Record<string, string>,
   moduleVariables?: Map<string, Record<string, string>>,
 ): { value: string; unresolvedReason?: string } {
+  const unwrapped = unwrapFullInterpolation(value);
+  if (unwrapped !== undefined) {
+    return substituteValue(unwrapped, variables, moduleVariables);
+  }
+
   if (value.includes("map-get(")) {
     return { value, unresolvedReason: "map-get() calls are not supported by the deterministic pipeline" };
   }

@@ -1,4 +1,4 @@
-export type TokenGroup = "color" | "spacing" | "fontWeight" | "radius";
+export type TokenGroup = "color" | "spacing" | "fontWeight" | "radius" | "fontFamily";
 
 export interface PropertyMapping {
   prefixes: string[];
@@ -33,6 +33,7 @@ export const PROPERTY_MAPPINGS: Record<string, PropertyMapping> = {
   left: { prefixes: ["left"], group: "spacing" },
   "max-width": { prefixes: ["max-w"], group: "spacing" },
   "font-weight": { prefixes: ["font"], group: "fontWeight" },
+  "font-family": { prefixes: ["font"], group: "fontFamily" },
 };
 
 export const DEFAULT_COLOR_FAMILIES = [
@@ -113,3 +114,5 @@ export const DEFAULT_FONT_WEIGHT_TOKENS = [
 ];
 
 export const DEFAULT_RADIUS_TOKENS = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "full"];
+
+export const DEFAULT_FONT_FAMILY_TOKENS = ["sans", "serif", "mono"];
